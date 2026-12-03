@@ -25,7 +25,7 @@ export default function PrivateClassPage() {
           ← กลับหน้าแพ็กเกจ
         </Link>
         <div className="mx-auto mt-4 max-w-2xl">
-          <span className="rounded-full bg-brand-gold px-3 py-1 text-xs font-semibold text-brand-navy">
+          <span className="font-pixel rounded-none border-2 border-brand-navy-dark bg-brand-gold px-3 py-1 text-xs font-semibold text-brand-navy">
             {privateClass.tag}
           </span>
           <h1 className="mt-4 text-3xl font-bold sm:text-4xl">
@@ -57,7 +57,7 @@ export default function PrivateClassPage() {
             {privateClass.note}
           </p>
 
-          <div className="mt-8 rounded-xl bg-brand-cream/60 p-5">
+          <div className="pixel-panel mt-8 bg-brand-cream/60 p-5">
             <p className="font-semibold text-brand-navy">เขตบริการ</p>
             <div className="mt-2 flex flex-col gap-1">
               {privateClass.zones.map((z) => (
@@ -74,13 +74,13 @@ export default function PrivateClassPage() {
             </div>
           </div>
 
-          <div className="mt-10 flex flex-wrap items-center justify-between gap-4 rounded-2xl bg-brand-cream px-6 py-5">
+          <div className="pixel-panel mt-10 flex flex-wrap items-center justify-between gap-4 bg-brand-cream px-6 py-5">
             <p className="font-semibold text-brand-navy">สนใจคอร์สนี้?</p>
             <a
               href={LINE_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex h-12 items-center justify-center rounded-full bg-brand-gold px-6 text-base font-semibold text-brand-navy shadow-lg transition-transform hover:scale-105"
+              className="pixel-hover flex h-12 items-center justify-center border-2 border-brand-navy-dark bg-brand-gold px-6 text-base font-semibold text-brand-navy shadow-[4px_4px_0_var(--brand-navy-dark)]"
             >
               จองคอร์สนี้
             </a>

@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { posts } from "@/lib/blog";
 import { LINE_URL } from "@/lib/constants";
+import PixelBadge from "@/components/pixel/PixelBadge";
 
 export function generateStaticParams() {
   return posts.map((post) => ({ slug: post.slug }));
@@ -87,7 +88,7 @@ export default async function BlogPostPage({
           ← กลับหน้าบทความ
         </Link>
         <div className="mx-auto mt-4 max-w-2xl">
-          <span className="rounded-full bg-brand-gold px-3 py-1 text-xs font-semibold text-brand-navy">
+          <span className="font-pixel rounded-none border-2 border-brand-navy-dark bg-brand-gold px-3 py-1 text-xs font-semibold text-brand-navy">
             {post.category}
           </span>
           <h1 className="mt-4 text-3xl font-bold sm:text-4xl">
@@ -96,11 +97,13 @@ export default async function BlogPostPage({
         </div>
       </section>
 
-      <img
-        src={post.image}
-        alt={post.title}
-        className="mx-auto -mt-1 h-64 w-full max-w-3xl object-cover sm:h-96"
-      />
+      <div className="mx-auto mt-6 w-full max-w-3xl px-6">
+        <img
+          src={post.image}
+          alt={post.title}
+          className="pixel-border h-64 w-full object-cover sm:h-96"
+        />
+      </div>
 
       <section className="bg-white px-6 py-16 sm:px-10 sm:py-20">
         <article className="mx-auto max-w-2xl">
@@ -192,13 +195,13 @@ export default async function BlogPostPage({
             </div>
           )}
 
-          <div className="mt-12 flex flex-wrap items-center justify-between gap-4 rounded-2xl bg-brand-cream px-6 py-5">
+          <div className="pixel-panel mt-12 flex flex-wrap items-center justify-between gap-4 bg-brand-cream px-6 py-5">
             <p className="text-brand-navy/70">มีคำถามเกี่ยวกับน้องหมา?</p>
             <a
               href={LINE_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex h-12 items-center justify-center rounded-full bg-brand-gold px-6 text-base font-semibold text-brand-navy shadow-lg transition-transform hover:scale-105"
+              className="pixel-hover flex h-12 items-center justify-center border-2 border-brand-navy-dark bg-brand-gold px-6 text-base font-semibold text-brand-navy shadow-[3px_3px_0_var(--brand-navy-dark)]"
             >
               💬 แอด LINE ปรึกษาฟรี
             </a>

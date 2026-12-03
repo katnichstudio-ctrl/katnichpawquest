@@ -28,13 +28,15 @@ export default function BlogPreview() {
           <Link
             key={post.slug}
             href={`/blog/${post.slug}`}
-            className="group flex flex-col overflow-hidden rounded-2xl border border-brand-navy/10 bg-white"
+            className="pixel-hover pixel-panel group flex flex-col overflow-hidden bg-white"
           >
-            <img
-              src={post.image}
-              alt={post.title}
-              className="h-48 w-full object-cover transition-transform group-hover:scale-105"
-            />
+            <div className="overflow-hidden border-b-4 border-brand-navy-dark">
+              <img
+                src={post.image}
+                alt={post.title}
+                className="h-48 w-full object-cover transition-transform group-hover:scale-105"
+              />
+            </div>
             <div className="flex flex-1 flex-col p-5">
               <p className="text-xs font-semibold text-brand-terracotta">
                 {post.category}

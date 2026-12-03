@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { LINE_URL } from "@/lib/constants";
+import PixelIcon from "@/components/pixel/PixelIcon";
 
 function FacebookIcon() {
   return (
@@ -105,8 +106,19 @@ export default function Footer() {
   return (
     <footer
       id="about"
-      className="bg-brand-terracotta px-6 py-20 text-center text-white sm:px-10 sm:py-24"
+      className="relative bg-brand-terracotta px-6 py-20 text-center text-white sm:px-10 sm:py-24"
     >
+      <PixelIcon
+        name="paw"
+        cell={3}
+        className="pixel-sparkle absolute left-6 top-8 hidden text-white/30 sm:block"
+      />
+      <PixelIcon
+        name="star"
+        cell={3}
+        className="pixel-sparkle absolute right-6 top-8 hidden text-brand-gold/60 [animation-delay:0.6s] sm:block"
+      />
+
       <img
         src="/logo-full.png"
         alt="DogsQuest"
@@ -155,13 +167,13 @@ export default function Footer() {
           href={LINE_URL}
           target="_blank"
           rel="noopener noreferrer"
-          className="flex h-12 items-center justify-center gap-2 rounded-full bg-brand-gold px-6 text-base font-semibold text-brand-navy shadow-lg transition-transform hover:scale-105"
+          className="pixel-hover flex h-12 items-center justify-center gap-2 border-2 border-brand-navy-dark bg-brand-gold px-6 text-base font-semibold text-brand-navy shadow-[4px_4px_0_var(--brand-navy-dark)]"
         >
           💬 แอด LINE ปรึกษาฟรี
         </a>
         <Link
           href="/#features"
-          className="flex h-12 items-center justify-center gap-2 rounded-full border border-white/30 px-6 text-base font-medium text-white transition-colors hover:bg-white/10"
+          className="pixel-hover flex h-12 items-center justify-center gap-2 border-2 border-white/60 px-6 text-base font-medium text-white shadow-[4px_4px_0_rgba(255,255,255,0.3)]"
         >
           ดูภารกิจทั้งหมด →
         </Link>
@@ -175,7 +187,7 @@ export default function Footer() {
             target="_blank"
             rel="noopener noreferrer"
             aria-label={s.label}
-            className="flex h-11 w-11 items-center justify-center rounded-full border border-white/30 transition-colors hover:bg-white/10"
+            className="pixel-hover flex h-11 w-11 items-center justify-center border-2 border-white/40 transition-colors hover:bg-white/10"
           >
             {s.icon}
           </a>

@@ -1,15 +1,15 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #0b1220;
+  --background: #fff2d6;
+  --foreground: #3a0f12;
 
-  --brand-navy: #17395c;
-  --brand-navy-dark: #0d2438;
-  --brand-gold: #efb758;
-  --brand-terracotta: #c24229;
-  --brand-terracotta-dark: #9c3420;
-  --brand-cream: #e1dcc9;
+  --brand-navy: #8b1725;
+  --brand-navy-dark: #5c0f18;
+  --brand-gold: #e9b34d;
+  --brand-terracotta: #d32f18;
+  --brand-terracotta-dark: #a8240f;
+  --brand-cream: #fff2d6;
 }
 
 @theme inline {
@@ -21,11 +21,106 @@
   --color-brand-terracotta: var(--brand-terracotta);
   --color-brand-terracotta-dark: var(--brand-terracotta-dark);
   --color-brand-cream: var(--brand-cream);
-  --font-sans: var(--font-kanit);
+  --font-sans: var(--font-mitr);
+  --font-pixel: var(--font-pixelify);
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: var(--font-kanit), sans-serif;
+  font-family: var(--font-mitr), sans-serif;
+}
+
+/* ---------- Pixel / Cozy-RPG UI utilities ---------- */
+
+.font-pixel {
+  font-family: var(--font-pixelify), var(--font-mitr), sans-serif;
+}
+
+/* Blocky stepped border that reads as "pixel art" at any size */
+.pixel-border {
+  position: relative;
+  image-rendering: pixelated;
+  border: 3px solid var(--brand-navy-dark);
+  box-shadow:
+    0 0 0 3px var(--brand-cream),
+    0 0 0 6px var(--brand-navy-dark),
+    4px 4px 0 6px rgba(59, 15, 18, 0.35);
+}
+
+.pixel-border-gold {
+  border: 3px solid var(--brand-navy-dark);
+  box-shadow:
+    0 0 0 3px var(--brand-gold),
+    0 0 0 6px var(--brand-navy-dark);
+}
+
+/* Ribbon-style badge used for QUEST START / TRAINER PROFILE / etc. */
+.pixel-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4em;
+  padding: 0.35em 0.9em;
+  background: var(--brand-terracotta);
+  color: #fff2d6;
+  border: 3px solid var(--brand-navy-dark);
+  box-shadow: 3px 3px 0 var(--brand-navy-dark);
+  letter-spacing: 0.04em;
+  line-height: 1.4;
+}
+
+.pixel-panel {
+  background: #fffaef;
+  border: 3px solid var(--brand-navy-dark);
+  box-shadow: 4px 4px 0 var(--brand-navy-dark);
+}
+
+/* XP progress bar */
+.xp-bar {
+  height: 10px;
+  width: 100%;
+  background: #fffaef;
+  border: 2px solid var(--brand-navy-dark);
+  overflow: hidden;
+}
+.xp-bar > span {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, var(--brand-gold), var(--brand-terracotta));
+}
+
+/* Hover "pop" used across cards and buttons */
+.pixel-hover {
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.pixel-hover:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0 var(--brand-navy-dark);
+}
+
+/* Sparkle accent */
+@keyframes pixel-sparkle {
+  0%, 100% { opacity: 0; transform: scale(0.6) rotate(0deg); }
+  50% { opacity: 1; transform: scale(1) rotate(8deg); }
+}
+.pixel-sparkle {
+  animation: pixel-sparkle 1.8s ease-in-out infinite;
+}
+
+/* Gentle pop-in for cards entering the viewport */
+@keyframes pixel-pop-in {
+  0% { opacity: 0; transform: translateY(10px) scale(0.98); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+.pixel-pop-in {
+  animation: pixel-pop-in 0.4s ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pixel-hover,
+  .pixel-sparkle,
+  .pixel-pop-in {
+    animation: none !important;
+    transition: none !important;
+  }
 }

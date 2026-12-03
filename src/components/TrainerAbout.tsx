@@ -1,6 +1,8 @@
 "use client";
 
 import { useState } from "react";
+import PixelBadge from "@/components/pixel/PixelBadge";
+import PixelIcon from "@/components/pixel/PixelIcon";
 
 const roles = [
   "บริหารสถาบัน DogBooster ประเทศไทย",
@@ -18,14 +20,22 @@ export default function TrainerAbout() {
 
   return (
     <div className="grid gap-10 lg:grid-cols-2 lg:items-center">
-      <img
-        src="/about/katnich-tommam.jpg"
-        alt="ครูแคทนิชและต้มมัด"
-        className="mx-auto w-full max-w-sm rounded-2xl object-cover shadow-lg lg:max-w-none"
-      />
+      <div className="relative mx-auto w-full max-w-sm lg:max-w-none">
+        <img
+          src="/about/katnich-tommam.jpg"
+          alt="ครูแคทนิชและต้มมัด"
+          className="pixel-border aspect-[4/5] w-full object-cover"
+        />
+        <PixelIcon
+          name="star"
+          cell={3}
+          className="pixel-sparkle absolute -right-3 -top-3 text-brand-gold"
+        />
+      </div>
 
       <div>
-        <h2 className="text-3xl font-bold text-brand-navy sm:text-4xl">
+        <PixelBadge icon="handshake">TRAINER PROFILE</PixelBadge>
+        <h2 className="mt-4 text-3xl font-bold text-brand-navy sm:text-4xl">
           สวัสดีค่ะ เราคือ
           <br />
           Katnich&apos; DogsQuest
@@ -59,7 +69,7 @@ export default function TrainerAbout() {
               และร่วมเป็นครูฝึกใน DogBooster และมีสถาบันชื่อ DogsQuest
             </p>
 
-            <div className="mt-6 rounded-xl border-l-4 border-brand-gold bg-brand-cream/60 p-5">
+            <div className="pixel-panel mt-6 p-5">
               <p className="font-bold text-brand-navy">ประวัติครูฝึกสุนัข</p>
 
               <p className="mt-3 font-semibold text-brand-navy">

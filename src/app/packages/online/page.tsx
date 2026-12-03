@@ -15,7 +15,7 @@ export default function OnlinePage() {
           ← กลับหน้าแพ็กเกจ
         </Link>
         <div className="mx-auto mt-4 max-w-2xl">
-          <span className="rounded-full bg-brand-gold px-3 py-1 text-xs font-semibold text-brand-navy">
+          <span className="font-pixel rounded-none border-2 border-brand-navy-dark bg-brand-gold px-3 py-1 text-xs font-semibold text-brand-navy">
             {online.tag}
           </span>
           <h1 className="mt-4 text-3xl font-bold sm:text-4xl">
@@ -32,7 +32,7 @@ export default function OnlinePage() {
             ได้ทุกที่ทุกเวลา ผ่านระบบเรียนออนไลน์
           </p>
 
-          <div className="mt-6 rounded-xl border border-brand-gold/40 bg-brand-gold/10 px-5 py-4">
+          <div className="pixel-panel mt-6 bg-brand-gold/10 px-5 py-4">
             <p className="text-brand-navy">
               รับส่วนลด {online.discountAmount} บาท จากครูแคทนิช ใช้โค้ด{" "}
               <span className="font-bold text-brand-terracotta">
@@ -46,7 +46,7 @@ export default function OnlinePage() {
               href={online.courseUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex h-12 items-center justify-center rounded-full bg-brand-gold px-6 text-base font-semibold text-brand-navy shadow-lg transition-transform hover:scale-105"
+              className="pixel-hover inline-flex h-12 items-center justify-center border-2 border-brand-navy-dark bg-brand-gold px-6 text-base font-semibold text-brand-navy shadow-[4px_4px_0_var(--brand-navy-dark)]"
             >
               ดูคอร์สออนไลน์ →
             </a>
