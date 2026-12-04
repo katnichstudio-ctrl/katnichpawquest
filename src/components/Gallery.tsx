@@ -21,8 +21,7 @@ export default function Gallery() {
   const next = () => setIndex((i) => (i + 1) % images.length);
 
   return (
-    <div className="mx-auto w-full max-w-3xl">
-      <div className="pixel-border relative overflow-hidden">
+    <div className="relative mx-auto w-full max-w-3xl overflow-hidden rounded-2xl shadow-lg">
       <div className="relative aspect-[4/3] sm:aspect-video">
         {images.map((src, i) => (
           <img
@@ -65,16 +64,6 @@ export default function Gallery() {
             }`}
           />
         ))}
-      </div>
-      </div>
-
-      <div className="xp-bar mt-3" aria-hidden>
-        <span
-          style={{
-            width: `${((index + 1) / images.length) * 100}%`,
-            transition: "width 0.4s ease",
-          }}
-        />
       </div>
     </div>
   );

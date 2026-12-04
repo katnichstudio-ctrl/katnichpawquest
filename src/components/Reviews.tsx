@@ -25,17 +25,13 @@ export default function Reviews() {
         className="flex snap-x snap-mandatory gap-5 overflow-x-auto scroll-smooth pb-4 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
       >
         {reviews.map((src, i) => (
-          <div
+          <img
             key={src}
             data-card
-            className="pixel-hover pixel-border w-[80%] shrink-0 snap-center bg-white sm:w-[45%] lg:w-[30%]"
-          >
-            <img
-              src={src}
-              alt={`รีวิวจากผู้ปกครองน้องหมา ${i + 1}`}
-              className="h-auto w-full object-contain"
-            />
-          </div>
+            src={src}
+            alt={`รีวิวจากผู้ปกครองน้องหมา ${i + 1}`}
+            className="h-auto w-[80%] shrink-0 snap-center rounded-2xl object-contain shadow-md sm:w-[45%] lg:w-[30%]"
+          />
         ))}
       </div>
 
@@ -43,7 +39,7 @@ export default function Reviews() {
         type="button"
         onClick={() => scrollByCard(-1)}
         aria-label="รีวิวก่อนหน้า"
-        className="pixel-hover absolute -left-3 top-1/2 hidden h-10 w-10 -translate-y-1/2 items-center justify-center border-2 border-brand-navy-dark bg-brand-cream text-brand-navy shadow-[3px_3px_0_var(--brand-navy-dark)] sm:flex"
+        className="absolute -left-3 top-1/2 hidden h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-white text-brand-navy shadow-md transition-colors hover:bg-brand-cream sm:flex"
       >
         ‹
       </button>
@@ -51,7 +47,7 @@ export default function Reviews() {
         type="button"
         onClick={() => scrollByCard(1)}
         aria-label="รีวิวถัดไป"
-        className="pixel-hover absolute -right-3 top-1/2 hidden h-10 w-10 -translate-y-1/2 items-center justify-center border-2 border-brand-navy-dark bg-brand-cream text-brand-navy shadow-[3px_3px_0_var(--brand-navy-dark)] sm:flex"
+        className="absolute -right-3 top-1/2 hidden h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-white text-brand-navy shadow-md transition-colors hover:bg-brand-cream sm:flex"
       >
         ›
       </button>

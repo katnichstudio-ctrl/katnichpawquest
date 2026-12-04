@@ -1,19 +1,13 @@
 import type { Metadata } from "next";
-import { Mitr, Pixelify_Sans } from "next/font/google";
+import { Kanit } from "next/font/google";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import "./globals.css";
 
-const mitr = Mitr({
-  variable: "--font-mitr",
+const kanit = Kanit({
+  variable: "--font-kanit",
   subsets: ["latin", "thai"],
   weight: ["300", "400", "500", "600", "700"],
-});
-
-const pixelify = Pixelify_Sans({
-  variable: "--font-pixelify",
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
 });
 
 export const metadata: Metadata = {
@@ -27,10 +21,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html
-      lang="th"
-      className={`${mitr.variable} ${pixelify.variable} h-full antialiased`}
-    >
+    <html lang="th" className={`${kanit.variable} h-full antialiased`}>
       <body className="min-h-full flex flex-col">
         <div className="flex flex-1 flex-col bg-brand-cream">
           <Header />

@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { posts } from "@/lib/blog";
-import PixelBadge from "@/components/pixel/PixelBadge";
 
 export const metadata: Metadata = {
   title: "บทความความรู้ฝึกหมา | DogsQuest",
@@ -12,8 +11,7 @@ export default function BlogPage() {
   return (
     <main className="flex flex-col">
       <section className="bg-brand-navy px-6 py-16 text-center text-white sm:px-10 sm:py-20">
-        <PixelBadge icon="gem">QUEST LOG</PixelBadge>
-        <p className="mt-4 text-sm font-semibold text-brand-gold">ความรู้ฝึกหมา</p>
+        <p className="text-sm font-semibold text-brand-gold">ความรู้ฝึกหมา</p>
         <h1 className="mt-2 text-3xl font-bold sm:text-4xl">บทความทั้งหมด</h1>
       </section>
 
@@ -23,15 +21,13 @@ export default function BlogPage() {
             <Link
               key={post.slug}
               href={`/blog/${post.slug}`}
-              className="pixel-hover pixel-panel group flex flex-col overflow-hidden bg-white"
+              className="group flex flex-col overflow-hidden rounded-2xl border border-brand-navy/10 bg-white"
             >
-              <div className="overflow-hidden border-b-4 border-brand-navy-dark">
-                <img
-                  src={post.image}
-                  alt={post.title}
-                  className="h-48 w-full object-cover transition-transform group-hover:scale-105"
-                />
-              </div>
+              <img
+                src={post.image}
+                alt={post.title}
+                className="h-48 w-full object-cover transition-transform group-hover:scale-105"
+              />
               <div className="flex flex-1 flex-col p-5">
                 <p className="text-xs font-semibold text-brand-terracotta">
                   {post.category}
