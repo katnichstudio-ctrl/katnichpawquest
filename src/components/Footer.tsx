@@ -106,7 +106,7 @@ export default function Footer() {
   return (
     <footer
       id="about"
-      className="relative bg-brand-terracotta px-6 py-20 text-center text-white sm:px-10 sm:py-24"
+      className="relative bg-brand-navy px-6 py-20 text-center text-white sm:px-10 sm:py-24"
     >
       <PixelIcon
         name="paw"
